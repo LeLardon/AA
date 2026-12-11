@@ -123,13 +123,55 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
     
-    // Gérer le défilement des photos sur mobile
+    // Gestion des photos : lightbox sur ordinateur, pile défilante sur mobile
     const photos = document.querySelectorAll(".photos-container .photo");
     if (photos.length > 0) {
+        // Création unique de la lightbox (overlay plein écran)
+        const lightbox = document.createElement("div");
+        lightbox.id = "photo-lightbox";
+        lightbox.className = "photo-lightbox";
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", "Aperçu agrandi de la photo");
+
+        const lightboxImg = document.createElement("img");
+        lightboxImg.alt = "";
+        lightbox.appendChild(lightboxImg);
+        document.body.appendChild(lightbox);
+
+        const closeLightbox = () => {
+            lightbox.classList.remove("is-open");
+            document.body.classList.remove("lightbox-open");
+        };
+
+        // Revenir à la page de base en cliquant n'importe où sur l'overlay ou sur l'image
+        lightbox.addEventListener("click", closeLightbox);
+
+        // Optionnel : fermer aussi avec la touche Échap
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightbox.classList.contains("is-open")) {
+                closeLightbox();
+            }
+        });
+
         photos.forEach((photo) => {
             photo.addEventListener("click", () => {
-                if (window.innerWidth >= 768) return;
+                // Mode ordinateur : affichage en grand
+                if (window.innerWidth >= 768) {
+                    const imgEl = photo.tagName === "IMG" ? photo : photo.querySelector("img");
+                    const imgSrc = imgEl ? (imgEl.currentSrc || imgEl.src) : "";
+                    const imgAlt = imgEl ? imgEl.alt : "";
 
+                    if (!imgSrc) return;
+
+                    lightboxImg.src = imgSrc;
+                    lightboxImg.alt = imgAlt;
+                    lightbox.classList.add("is-open");
+                    document.body.classList.add("lightbox-open");
+                    return;
+                }
+
+                // Mode mobile : défilement de la pile
                 const container = photo.parentNode;
 
                 // 1. Étape de glissement sur le côté
@@ -144,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 // 3. À la fin totale de l'animation (500ms), on remet à jour le DOM et les z-index
                 setTimeout(() => {
                     photo.classList.remove("send-to-back");
-                    
+
                     // Déplace la photo cliquée à la fin du conteneur HTML
                     container.appendChild(photo);
 

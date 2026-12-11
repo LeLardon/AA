@@ -314,6 +314,47 @@ footer span {
 /* --- ADAPTATION GRAND ÉCRAN (Ordinateur / >= 768px) ------- */
 /* ========================================================== */
 @media (min-width: 768px) {
+    body.lightbox-open {
+        overflow: hidden;
+    }
+
+    .photo-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background-color: rgba(0, 0, 0, 0.85);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s ease, visibility 0.25s ease;
+        cursor: zoom-out;
+    }
+
+    .photo-lightbox.is-open {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .photo-lightbox img {
+        max-width: 92vw;
+        max-height: 90vh;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 12px;
+        border: 5px solid #ffffff;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        transform: scale(0.96);
+        transition: transform 0.25s ease;
+    }
+
+    .photo-lightbox.is-open img {
+        transform: scale(1);
+    }
+
     html, body {
         width: 100vw;
         height: 100vh;
