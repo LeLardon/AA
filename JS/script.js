@@ -118,9 +118,27 @@ document.addEventListener("DOMContentLoaded", () => {
                 window.location.href = "1-debut.html";
             } else {
                 if (errorMsg) errorMsg.classList.remove("hidden");
+
+                // Réinitialise l'animation si elle était déjà active
+                answerInput.classList.remove("input-error");
+                void answerInput.offsetWidth; // Force le recalcul du style (reflow)
+                answerInput.classList.add("input-error");
+
                 answerInput.value = "";
+                answerInput.focus();
             }
         });
+
+        // Retire la mise en évidence dès que l'utilisateur tape à nouveau
+        const answerInput = document.getElementById("answer-input");
+        const errorMsg = document.getElementById("error-msg");
+
+        if (answerInput) {
+            answerInput.addEventListener("input", function() {
+                answerInput.classList.remove("input-error");
+                if (errorMsg) errorMsg.classList.add("hidden");
+            });
+        }
     }
     
     // Gestion des photos : lightbox sur ordinateur, pile défilante sur mobile
