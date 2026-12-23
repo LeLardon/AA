@@ -14,7 +14,7 @@ body {
     flex-direction: column;
 }
 
-/* Page de connexion (0-home.html) centrée avec un dégradé jaune doux */
+/* Page de connexion (index.html) centrée avec un dégradé jaune doux */
 body.page-login {
     align-items: center;
     justify-content: center;
