@@ -16,6 +16,7 @@ const headerTexts = {
     "15-st_leger_2": "St Léger 2 🏔️",
     "16-emmenagement": "Emménagement 🐱",
     "17-concerts_rugby": "Concerts et Rugby 🏉",
+    "18-1_an": "1 an 💘",
     "the_end": "A💛A"
 };
 
